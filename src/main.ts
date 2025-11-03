@@ -22,6 +22,16 @@ Sentry.init({
   tracesSampleRate: 1.0,
   // Set `tracePropagationTargets` to control for which URLs trace propagation should be enabled
   tracePropagationTargets: ["localhost", /^https:\/\/yourserver\.io\/api/],
+
+  beforeSend(event) {
+    console.log(JSON.stringify(event, null, 2));
+    return event;
+  },
+});
+
+router.afterEach((to) => {
+  // set the URL tag explicitly to override tag extraction:
+  // Sentry.getGlobalScope().setTag("url", window.location.href);
 });
 
 app.use(router).mount("#app");
